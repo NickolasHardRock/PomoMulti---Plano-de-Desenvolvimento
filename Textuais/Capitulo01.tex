@@ -1,0 +1,28 @@
+\chapter{Introdução}
+
+A organização do tempo de estudo e trabalho é uma dificuldade recorrente em contextos acadêmicos e profissionais. A técnica Pomodoro propõe dividir o trabalho em períodos de foco intercalados por pausas, oferecendo uma estrutura simples para organizar a execução de atividades \cite{cirillo2018pomodoro}. Entretanto, quando o usuário alterna entre computador, celular e tablet, um cronômetro local em cada aparelho pode produzir estados divergentes.
+
+O PomoMulti é proposto como um serviço on-line capaz de centralizar o estado de uma sessão no servidor e distribuí-lo aos dispositivos autorizados. Assim, o usuário pode iniciar uma sessão em um computador e controlá-la pelo celular, sem reiniciar o ciclo ou consultar um tempo diferente.
+
+\section{Problema de projeto}
+Como desenvolver um serviço on-line que auxilie a organização de sessões de foco e pausa e mantenha o cronômetro sincronizado entre múltiplos dispositivos do mesmo usuário, preservando consistência, segurança e recuperação após perda de conexão?
+
+\section{Objetivos}
+\subsection{Objetivo geral}
+Desenvolver o plano e a especificação de uma aplicação web de gerenciamento de tempo baseada na técnica Pomodoro, com controle sincronizado do cronômetro entre múltiplos dispositivos autorizados.
+
+\subsection{Objetivos específicos}
+\begin{itemize}
+\item Investigar conceitos relacionados à técnica Pomodoro, pausas e organização temporal.
+\item Definir o escopo e o produto mínimo viável do PomoMulti.
+\item Especificar requisitos funcionais, não funcionais e regras de negócio.
+\item Modelar usuários, tarefas, configurações, sessões, etapas, dispositivos e eventos.
+\item Definir arquitetura com React, TypeScript, Vite, NestJS, PostgreSQL, Drizzle ORM, JWT e WebSockets.
+\item Estabelecer estados do cronômetro, fluxo de sincronização e critérios de aceitação.
+\end{itemize}
+
+\section{Justificativa}
+A proposta se justifica pela necessidade de uma estrutura simples para organizar o tempo e pela possibilidade de controlar uma sessão em mais de um dispositivo. A sincronização exige decisões sobre autoridade, concorrência, persistência e comunicação em tempo real, tornando o projeto relevante para a formação em análise e desenvolvimento de sistemas.
+
+\section{Delimitação}
+O MVP será uma aplicação web responsiva com cadastro, login, tarefas, configurações, sessões, sincronização, histórico básico e dispositivos autorizados. Não fazem parte do objetivo inicial o diagnóstico de transtornos de atenção, tratamento de saúde mental, promessa de aumento de produtividade, salas colaborativas, ranking, integrações externas ou aplicativos nativos.

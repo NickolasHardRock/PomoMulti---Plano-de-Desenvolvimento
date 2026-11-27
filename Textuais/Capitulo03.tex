@@ -1,0 +1,38 @@
+\chapter{Metodologia de desenvolvimento}
+
+Este trabalho possui caráter aplicado e tecnológico, pois resulta na especificação e no desenvolvimento de um protótipo funcional. A abordagem será incremental, com entregas verificáveis e rastreabilidade entre requisito, implementação e critério de aceitação.
+
+\section{Etapas previstas}
+\begin{enumerate}
+\item Levantamento do problema, público-alvo, limites e MVP.
+\item Modelagem do MER, casos de uso, estados e contratos da API.
+\item Configuração dos projetos frontend, backend, banco e migrações.
+\item Implementação de autenticação, perfil e tarefas.
+\item Implementação da máquina de estados das sessões Pomodoro.
+\item Implementação de WebSockets, dispositivos, reconexão e conflitos.
+\item Implementação de histórico, interface responsiva, acessibilidade e alertas.
+\item Testes, correções, documentação e demonstração.
+\end{enumerate}
+
+\section{Tecnologias e arquitetura}
+O frontend utilizará React com TypeScript e Vite. O backend será implementado em Node.js com NestJS, organizado em módulos de autenticação, usuários, tarefas, sessões e sincronização. O PostgreSQL armazenará os dados persistentes e o Drizzle ORM apoiará consultas tipadas e migrações. JWT será utilizado nas operações protegidas e WebSockets na distribuição de eventos em tempo real.
+
+\begin{table}[H]
+\centering
+\caption{Camadas tecnológicas do PomoMulti}
+\label{tab:tecnologias}
+\begin{tabularx}{\textwidth}{l l Y}
+\toprule
+Camada & Tecnologia & Responsabilidade \\
+\midrule
+Interface & React, TypeScript e Vite & Telas, componentes, estado visual e responsividade. \\
+API & Node.js e NestJS & Regras, validação, autenticação e endpoints. \\
+Persistência & PostgreSQL e Drizzle ORM & Usuários, tarefas, sessões, etapas e eventos. \\
+Segurança & JWT e hash de senha & Identidade, autorização e proteção de credenciais. \\
+Tempo real & WebSockets & Propagação de alterações aos dispositivos. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Verificação}
+Serão combinados testes unitários das regras, testes de integração da API, testes de interface e cenários de ponta a ponta. O fluxo prioritário será executado em dois dispositivos: iniciar no dispositivo A, observar no dispositivo B, pausar no dispositivo B e verificar a atualização em ambos. Também serão verificados perda de conexão, reconexão, ações simultâneas e acesso indevido.

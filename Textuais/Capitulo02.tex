@@ -1,0 +1,13 @@
+\chapter{Revisão de literatura}
+
+\section{Técnica Pomodoro e organização temporal}
+A Técnica Pomodoro foi sistematizada por Francesco Cirillo como método de organização do trabalho em intervalos de concentração e pausas \cite{cirillo2018pomodoro}. No PomoMulti, essa ideia será convertida em estados e etapas persistidos, permitindo ao usuário acompanhar a sessão sem depender de uma contagem local isolada.
+
+\section{Pausas e atenção sustentada}
+A literatura discute a função das pausas na manutenção da atenção. Ariga e Lleras \citeyear{ariga2011breaks} observaram que breves interrupções podem contribuir para reduzir declínios de vigilância em tarefas prolongadas. Essa evidência será utilizada com cautela: o sistema oferece uma estrutura de organização, mas não garante o mesmo resultado para todos os usuários. Estudos recentes também indicam a necessidade de considerar o contexto do estudante e comparar diferentes formas de realizar pausas \cite{smits2025break,ogut2025pomodoro}.
+
+\section{Sistemas web distribuídos}
+Em uma aplicação com múltiplos dispositivos, o estado de uma sessão precisa ser compartilhado por um componente central. O navegador pode apresentar a contagem regressiva, mas o servidor deve ser a autoridade para decidir se a sessão está em execução, pausada, concluída ou cancelada. WebSockets permitem publicar eventos aos dispositivos conectados, mas não substituem a persistência: cada transição relevante deve ser validada e registrada para que um dispositivo reconectado possa recuperar o estado oficial.
+
+\section{Síntese}
+A revisão sustenta três decisões: organizar a experiência em ciclos de foco e pausa; tratar as pausas como parte explícita do fluxo, sem promessas clínicas; e centralizar o estado do cronômetro no servidor, usando persistência e eventos para manter os clientes consistentes.

@@ -1,0 +1,58 @@
+\chapter{Resultados e discussão: proposta do sistema}
+
+\section{Escopo do MVP}
+A primeira versão contemplará cadastro, login, tarefas, configurações, sessões, sincronização entre dispositivos, histórico básico, dispositivos autorizados e indicação de conexão. Salas colaborativas, gamificação, calendários e aplicativos nativos serão possibilidades futuras.
+
+\section{Fluxo de sincronização}
+\begin{enumerate}
+\item O usuário autentica a mesma conta nos dispositivos A e B.
+\item O servidor registra os dispositivos como autorizados.
+\item O dispositivo A envia o comando com sessão, dispositivo e versão conhecida.
+\item O servidor valida, cria a sessão, calcula o término e incrementa a versão.
+\item O estado é persistido e publicado aos dispositivos conectados.
+\item O dispositivo B exibe a mesma etapa e calcula o tempo pelo estado oficial.
+\item Pausas e retomadas seguem o mesmo processo de validação e publicação.
+\item Após queda de conexão, o dispositivo solicita a versão mais recente.
+\end{enumerate}
+
+\section{Modelo entidade-relacionamento}
+O modelo separa usuário, tarefas, configurações, sessões, etapas, dispositivos e eventos, preservando histórico e origem das ações.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.55\textheight,keepaspectratio]{Textuais/figuras/diagrama_mer_pomodoro.png}
+\caption{Modelo entidade-relacionamento proposto para o PomoMulti.}
+\label{fig:mer}
+\end{figure}
+
+\section{Casos de uso principais}
+\begin{description}
+\item[UC01 -- Cadastrar conta:] visitante informa dados; sistema valida e cria a conta protegida.
+\item[UC02 -- Iniciar sessão:] usuário escolhe tarefa e configuração; servidor cria a etapa e publica o estado.
+\item[UC03 -- Pausar sessão:] servidor valida a versão, salva o evento e publica o estado pausado.
+\item[UC04 -- Sincronizar dispositivos:] dispositivo solicita o estado oficial e recebe eventos.
+\item[UC05 -- Consultar histórico:] usuário consulta sessões próprias com data, duração, tarefa e status.
+\end{description}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.55\textheight,keepaspectratio]{Textuais/figuras/diagrama_casos_uso_pomodoro.png}
+\caption{Diagrama de casos de uso do PomoMulti.}
+\label{fig:casosuso}
+\end{figure}
+
+\section{Dicionário de dados resumido}
+\begin{longtable}{p{3cm}p{7cm}p{4cm}}
+\caption{Entidades principais do banco}\label{tab:dicionario}\\
+\toprule Entidade & Campos principais & Finalidade \\
+\midrule
+USUARIO & id, nome, e-mail, senha\_hash, datas e ativo & Conta e identidade. \\
+TAREFA & id, usuário, título, descrição, status e datas & Atividade associada. \\
+CONFIGURACAO & id, usuário, foco, pausas e ciclos & Tempos padrão. \\
+SESSAO & id, usuário, tarefa, status, etapa, término e versão & Estado oficial. \\
+ETAPA\_SESSAO & id, sessão, número, tipo, duração e status & Foco ou pausa. \\
+DISPOSITIVO & id, usuário, identificador, tipo e ativo & Aparelho autorizado. \\
+EVENTO\_SESSAO & id, sessão, dispositivo, tipo, dados e data & Auditoria. \\
+\bottomrule
+\end{longtable}
+
+\section{Discussão da viabilidade}
+A proposta é viável porque prioriza um núcleo pequeno e testável: autenticação, tarefas, sessão, persistência do estado e comunicação entre dispositivos. O maior risco está em ações simultâneas e reconexões. Por isso, a versão do estado, o término calculado pelo servidor e o registro de eventos são elementos centrais. A arquitetura permite adicionar estatísticas, notificações, integrações e aplicativos sem alterar a autoridade do servidor.

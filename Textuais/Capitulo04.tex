@@ -1,0 +1,57 @@
+\chapter{Requisitos e regras de negócio}
+
+Os requisitos foram definidos a partir do problema, do escopo do MVP e do diferencial de sincronização. Prioridade Alta indica funcionalidade essencial; Média indica recurso posterior; Baixa indica evolução.
+
+\section{Requisitos funcionais}
+\begin{longtable}{p{1.5cm}p{10.5cm}p{2cm}}
+\caption{Requisitos funcionais prioritários}\label{tab:rf}\\
+\toprule Código & Descrição & Prioridade \\
+\midrule
+RF01 & Cadastrar conta, autenticar o usuário e proteger operações privadas. & Alta \\
+RF02 & Criar, editar, concluir e excluir tarefas próprias. & Alta \\
+RF03 & Configurar foco, pausa curta, pausa longa e ciclos. & Alta \\
+RF04 & Iniciar sessão e registrar o horário oficial no servidor. & Alta \\
+RF05 & Pausar e retomar preservando o tempo restante. & Alta \\
+RF06 & Cancelar sem contabilizar como sessão concluída. & Alta \\
+RF07 & Alternar automaticamente entre foco e pausas. & Alta \\
+RF08 & Registrar etapas, eventos e status. & Alta \\
+RF09 & Consultar histórico do próprio usuário. & Média \\
+RF10 & Registrar, listar e revogar dispositivos autorizados. & Média \\
+RF11 & Sincronizar ações confirmadas pelo servidor. & Alta \\
+RF12 & Recuperar o estado oficial após reconexão. & Alta \\
+RF13 & Emitir alertas visuais e sonoros quando permitido. & Média \\
+RF14 & Exibir estatísticas básicas de utilização. & Baixa \\
+\bottomrule
+\end{longtable}
+
+\section{Requisitos não funcionais}
+\begin{longtable}{p{1.5cm}p{3cm}p{9.5cm}}
+\caption{Requisitos não funcionais}\label{tab:rnf}\\
+\toprule Código & Categoria & Critério de aceitação \\
+\midrule
+RNF01 & Usabilidade & O usuário deve iniciar uma sessão sem treinamento externo. \\
+RNF02 & Responsividade & As telas devem funcionar em computador, tablet e celular. \\
+RNF03 & Sincronização & A alteração confirmada deve chegar aos dispositivos em até 3 segundos. \\
+RNF04 & Autoridade & O servidor deve manter o estado oficial. \\
+RNF05 & Segurança & Senhas não podem ser armazenadas em texto puro. \\
+RNF06 & Privacidade & Devem ser coletados apenas dados necessários. \\
+RNF07 & Tolerância a falhas & A perda de conexão deve ser informada e seguida de ressincronização. \\
+RNF08 & Acessibilidade & Controles devem ser identificáveis e operáveis por teclado. \\
+RNF09 & Manutenibilidade & O código deve ser modular, tipado e documentado. \\
+RNF10 & Auditoria & Eventos devem guardar data, tipo e dispositivo de origem. \\
+\bottomrule
+\end{longtable}
+
+\section{Regras de negócio}
+\begin{enumerate}
+\item Cada tarefa pertence a um usuário e dados de contas diferentes não podem ser acessados entre si.
+\item Cada usuário mantém no máximo uma sessão ativa na primeira versão.
+\item O servidor calcula o término da etapa e valida as transições.
+\item Uma sessão cancelada não entra como concluída no histórico.
+\item A configuração usada é preservada na sessão.
+\item Versão de estado desatualizada deve provocar recusa ou ressincronização.
+\item Dispositivo revogado não pode consultar ou alterar sessões protegidas.
+\end{enumerate}
+
+\section{Estados do cronômetro}
+Os estados previstos são \texttt{IDLE}, \texttt{RUNNING}, \texttt{PAUSED}, \texttt{SHORT\_BREAK}, \texttt{LONG\_BREAK}, \texttt{COMPLETED}, \texttt{CANCELLED} e \texttt{OFFLINE}. A contagem visual pode ser local, mas o valor oficial será calculado a partir do servidor.

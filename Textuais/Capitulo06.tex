@@ -1,0 +1,19 @@
+\chapter{Conclusão}
+
+Este trabalho reorganizou o plano técnico do PomoMulti em formato de trabalho acadêmico, mantendo a relação entre problema, fundamentação, metodologia e proposta de sistema. O projeto foi delimitado como uma aplicação web de gerenciamento de tempo baseada na técnica Pomodoro, com diferencial na sincronização do cronômetro entre múltiplos dispositivos.
+
+O MVP é composto por autenticação, tarefas, configurações de ciclo, sessões, histórico e dispositivos autorizados. A decisão arquitetural central é manter no servidor o estado oficial, utilizando WebSockets para propagar mudanças e persistência para recuperar o estado após desconexões.
+
+\section{Critérios de aceitação}
+\begin{enumerate}
+\item O usuário cria uma conta, faz login e inicia uma sessão.
+\item Os períodos de foco e pausa podem ser configurados.
+\item A sessão iniciada no computador aparece com o mesmo estado no celular autorizado.
+\item Uma pausa solicitada pelo celular é refletida no computador após confirmação.
+\item O sistema impede acesso a dados de outra conta.
+\item Sessões concluídas aparecem no histórico e sessões canceladas são diferenciadas.
+\item A perda de conexão é informada e o estado correto é recuperado após reconexão.
+\end{enumerate}
+
+\section{Continuidade do desenvolvimento}
+Recomenda-se implementar primeiro a fundação do backend e do banco, depois autenticação e tarefas, e somente então a máquina de estados e a sincronização. Após a validação em dois dispositivos, devem ser acrescentadas acessibilidade, histórico, estatísticas e observabilidade. O resultado esperado é um protótipo funcional, documentado e capaz de demonstrar o diferencial proposto.

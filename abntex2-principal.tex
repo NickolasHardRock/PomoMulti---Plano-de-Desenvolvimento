@@ -1,0 +1,64 @@
+\documentclass[
+    12pt,
+    openright,
+    oneside,
+    a4paper,
+    chapter=TITLE,
+    section=TITLE,
+    sumario=abnt-6027-2012,
+    fleqn,
+    english,
+    spanish,
+    french,
+    brazil
+]{abntex2}
+
+\input{PacotesBasicos}
+\usepackage{float}
+\usepackage{longtable}
+\usepackage{listings}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{ragged2e}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,frame=single,columns=fullflexible}
+
+\titulo{Plano de desenvolvimento do sistema PomoMulti: serviço on-line de gerenciamento de tempo baseado na técnica Pomodoro}
+\autor{Nickolas de Carlos {}Lamin}
+\orientador{Não informado}
+\instituicao{Faculdade Senac Joinville, Tecnologia em Análise e Desenvolvimento de Sistemas}
+\tipotrabalho{Trabalho de Conclusão de Semestre}
+\preambulo{Plano de desenvolvimento apresentado à Faculdade Senac Joinville como requisito parcial para o desenvolvimento do Trabalho de Conclusão de Semestre (TCS), do curso de Tecnologia em Análise e Desenvolvimento de Sistemas.}
+\local{Joinville}
+\data{2026}
+\fulldata{2026}
+\makeindex
+
+\begin{document}
+\selectlanguage{brazil}
+\frenchspacing
+\pretextual
+\include{PreTextuais/Capa}
+\include{PreTextuais/FolhadeRosto}
+\include{PreTextuais/FolhadeAprovacao}
+\include{PreTextuais/Resumo}
+\include{PreTextuais/Abstract}
+\include{PreTextuais/Listas}
+\include{PreTextuais/Sumario}
+
+\textual
+\pagestyle{PagNumReduzida}
+\aliaspagestyle{chapter}{PagNumReduzida}
+\include{Textuais/Capitulo01}
+\include{Textuais/Capitulo02}
+\include{Textuais/Capitulo03}
+\include{Textuais/Capitulo04}
+\include{Textuais/Capitulo05}
+\include{Textuais/Capitulo06}
+
+\postextual
+\bibliography{abntex2-referencias}
+\include{PosTextuais/Apendices}
+
+\end{document}

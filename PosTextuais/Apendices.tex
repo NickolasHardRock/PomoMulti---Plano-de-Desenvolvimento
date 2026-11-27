@@ -1,0 +1,26 @@
+\begin{apendicesenv}
+\chapter{Matriz de critérios de aceitação}
+\begin{longtable}{p{1.5cm}p{4cm}p{9cm}}
+\caption{Critérios de aceitação do MVP}\label{tab:aceitacao}\\
+\toprule Código & Cenário & Resultado esperado \\
+\midrule
+CA01 & Cadastro e login & Conta válida é criada; e-mail duplicado é recusado; login inválido gera erro. \\
+CA02 & Tarefas & Usuário cria, edita, conclui e exclui somente tarefas próprias. \\
+CA03 & Sessão & Início, pausa, retomada, cancelamento e conclusão alteram o estado corretamente. \\
+CA04 & Sincronização & Sessão iniciada em A aparece em B; pausa em B atualiza A. \\
+CA05 & Reconexão & Dispositivo recebe o estado atualizado após retornar a conexão. \\
+CA06 & Histórico & Sessão concluída aparece no histórico e cancelada é diferenciada. \\
+CA07 & Segurança & Rotas protegidas exigem token e não permitem acesso a outra conta. \\
+\bottomrule
+\end{longtable}
+
+\chapter{Roadmap inicial de implementação}
+\begin{enumerate}
+\item Sprint 1: setup, banco, migrações e padrões de projeto.
+\item Sprint 2: cadastro, login, JWT e proteção de rotas.
+\item Sprint 3: tarefas e configurações do Pomodoro.
+\item Sprint 4: sessão e máquina de estados no servidor.
+\item Sprint 5: WebSockets, dispositivos e ressincronização.
+\item Sprint 6: histórico, testes, documentação e refinamento.
+\end{enumerate}
+\end{apendicesenv}
